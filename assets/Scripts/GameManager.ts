@@ -68,11 +68,11 @@ export class GameManager extends Component {
         }
 
         if (this.stepsLabel) {
-          this.stepsLabel.string = "0"; // 将步数重置为0
+          this.stepsLabel.string = "0"; // Reset steps label
         }
 
         setTimeout(() => {
-          //直接设置active会直接开始监听鼠标事件，做了一下延迟处理
+          // Enable player input after a short delay to ensure the game is ready
           if (this.playerCtrl) {
             this.playerCtrl.setInputActive(true);
           }
@@ -129,11 +129,11 @@ export class GameManager extends Component {
   checkResult(moveIndex: number) {
     if (moveIndex < this.roadLength) {
       if (this._road[moveIndex] == BlockType.BT_NONE) {
-        //跳到了空方块上
+        // Game Over
         this.setCurState(GameState.GS_INIT);
       }
     } else {
-      // 跳过了最大长度
+      // Win
       this.setCurState(GameState.GS_INIT);
     }
   }

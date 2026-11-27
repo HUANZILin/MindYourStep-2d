@@ -112,12 +112,12 @@ export class PlayerController extends Component {
     if (this._startJump) {
       this._curJumpTime += deltaTime;
       if (this._curJumpTime > this._jumpTime) {
-        // end
+        // End
         this.node.setPosition(this._targetPos);
         this._startJump = false;
         this.onOnceJumpEnd();
       } else {
-        // tween
+        // Tween
         this.node.getPosition(this._curPos);
         this._deltaPos.x = this._curJumpSpeed * deltaTime;
         Vec3.add(this._curPos, this._curPos, this._deltaPos);
