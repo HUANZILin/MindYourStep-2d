@@ -3,13 +3,30 @@ body {
   padding: 0;
   border: 0;
   margin: 0;
-
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   text-align: center;
   background-color: white;
   font-family: Helvetica, Verdana, Arial, sans-serif;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-body, canvas, div {
+html {
+  width: 100%;
+  height: 100%;
+}
+
+body,
+canvas,
+div {
   outline: none;
   -moz-user-select: none;
   -webkit-user-select: none;
@@ -21,7 +38,7 @@ body, canvas, div {
 /* Remove spin of input type number */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-    /* display: none; <- Crashes Chrome on hover */
+  /* display: none; <- Crashes Chrome on hover */
   -webkit-appearance: none;
   margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
 }
@@ -30,17 +47,83 @@ canvas {
   background-color: rgba(0, 0, 0, 0);
 }
 
-#GameDiv {
-    margin: 0 auto;
-    position:relative;
-    border:5px solid black;
-    border-radius: 10px;
-    box-shadow: 0 5px 50px #333
+.header,
+.footer {
+  margin: 0;
 }
 
-#Cocos3dGameContainer, #GameCanvas {
+#GameDiv {
+  position: relative;
+  width: auto;
+  height: min(100%, calc((100vw - 24px) * 9 / 16));
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 5px solid black;
+  border-radius: 10px;
+  box-shadow: 0 5px 50px #333;
+  box-sizing: border-box;
+}
+
+#Cocos3dGameContainer,
+#GameCanvas {
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+.orientation-prompt {
+  display: none;
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  body {
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    background: #000;
+  }
+
+  .header,
+  .footer {
+    display: none;
+  }
+
+  #GameDiv {
+    height: min(100%, calc(100vw * 9 / 16));
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    gap: 8px;
+    background: #111;
+    color: white;
+  }
+
+  .header,
+  .footer,
+  #GameDiv {
+    display: none;
+  }
+
+  #GameDiv {
+    display: none !important;
+  }
+
+  .orientation-prompt {
+    display: block;
+    margin: 0;
+    font-size: 1.25rem;
+    text-align: center;
+  }
 }
 
 :root {
